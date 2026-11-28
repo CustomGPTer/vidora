@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidora — the private video player for Android</title>
+<meta name="description" content="Vidora: watch, save and follow videos with no account, no adverts and no tracking. Repairs itself when sites change.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070B16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232EE6C5'/%3E%3Cstop offset='1' stop-color='%238B7CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M28 16 L86 50 L28 84Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#070B16;--s1:#0C1324;--s2:#121B31;--line:#1F2942;--t:#E8ECF7;--d:#9AA4BD;--a:#2EE6C5;--b:#8B7CFF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t);line-height:1.55}
+a{color:var(--a)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(7,11,22,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;height:62px}
+.logo{width:26px;height:26px}.brand{font-weight:900;font-size:21px;letter-spacing:-.4px}
+header nav{margin-left:auto;display:flex;gap:18px}header nav a{color:var(--d);text-decoration:none;font-weight:600;font-size:14px}
+.hero{position:relative;overflow:hidden;padding:84px 0 60px}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(closest-side,rgba(46,230,197,.18),transparent),radial-gradient(closest-side at 80% 40%,rgba(139,124,255,.16),transparent)}
+.streak{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--a));animation:fly 3.2s ease-out infinite;opacity:.7}
+@keyframes fly{0%{transform:translateX(-60vw);opacity:0}30%{opacity:.8}100%{transform:translateX(40vw);opacity:0}}
+.grid2{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-1.6px;margin:0 0 18px;font-weight:900}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--d);max-width:560px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.pill{border:1px solid var(--line);background:var(--s1);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--d)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:15px 26px;font-weight:800;font-size:16px;color:#06121A;background:linear-gradient(90deg,var(--a),var(--b));text-decoration:none;cursor:pointer;box-shadow:0 10px 40px rgba(46,230,197,.25)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none;box-shadow:none}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:16px 0 14px;font-size:13.5px;color:var(--d);max-width:520px}
+.agree input{margin-top:3px;width:18px;height:18px;accent-color:var(--a)}
+.meta{font-size:13px;color:var(--d);margin-top:12px}
+.phone{justify-self:center;width:290px;border-radius:38px;padding:10px;background:linear-gradient(160deg,#1A2540,#070B16);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(46,230,197,.12)}
+.phone img{display:block;width:100%;border-radius:30px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:34px;letter-spacing:-.6px;margin:0 0 10px}.sub{color:var(--d);margin:0 0 30px;max-width:680px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:17px}.card p{margin:0;color:var(--d);font-size:14.5px}
+.ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(46,230,197,.2),rgba(139,124,255,.2));font-size:21px}
+.shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 230px;scroll-snap-align:start}.shots img{width:100%;border-radius:22px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--d);text-align:center;margin-top:8px}
+.steps{counter-reset:s;display:grid;gap:12px;max-width:760px}
+.steps div{counter-increment:s;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px 18px 16px 62px;position:relative;color:var(--d)}
+.steps div:before{content:counter(s);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#06121A;background:linear-gradient(135deg,var(--a),var(--b))}
+.steps b{color:var(--t)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--d);font-size:13.5px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}header nav{display:none}.hero{padding-top:50px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<svg class="logo" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2EE6C5"/><stop offset="1" stop-color="#8B7CFF"/></linearGradient></defs><path d="M22 10 L92 50 L22 90Z" fill="url(#g)"/></svg>
+<span class="brand">Vidora</span>
+<nav><a href="#features">Features</a><a href="#screens">Screens</a><a href="#privacy">Privacy</a><a href="#install">Install</a></nav>
+</div></header>
+
+<div class="hero"><div class="streak" style="top:30%;width:40vw"></div><div class="streak" style="top:46%;width:30vw;animation-delay:.6s"></div><div class="streak" style="top:62%;width:50vw;animation-delay:1.3s;background:linear-gradient(90deg,transparent,#8B7CFF)"></div>
+<div class="wrap grid2">
+<div>
+<h1>Watch freely.<br><span class="grad">Private by design.</span></h1>
+<p class="lead">A video player for Android with no account, no adverts and no tracking. Save videos for offline, follow channels, build playlists — and it repairs itself when sites change.</p>
+<div class="pills"><span class="pill">No sign-in</span><span class="pill">No adverts</span><span class="pill">Offline downloads</span><span class="pill">Self-repairing</span><span class="pill">Android 10+</span></div>
+<label class="agree"><input type="checkbox" id="ok"> I'll only download videos I own or have permission to save. Copying protected works without permission can breach the Copyright, Designs and Patents Act 1988.</label>
+<a class="btn" id="dl" aria-disabled="true" href="https://github.com/CustomGPTer/vidora/releases/latest/download/Vidora.apk">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#06121A"><path d="M12 3v11.2l4.1-4.1 1.4 1.4L12 17 6.5 11.5l1.4-1.4 4.1 4.1V3zM5 19h14v2H5z"/></svg>Download Vidora</a>
+<div class="meta">Version 1.0.0 · 35.7 MB · arm64 phones · <a href="https://github.com/CustomGPTer/vidora/releases">All releases</a></div>
+</div>
+<div class="phone"><img src="assets/home.jpg" alt="Vidora home screen" width="540" height="1170"></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+<h2>Better than the app you're used to</h2>
+<p class="sub">Everything you'd expect from a video app, without the account, the adverts or the tracking — plus the things the big apps won't give you.</p>
+<div class="cards">
+<div class="card"><div class="ico">⚡</div><h3>Repairs itself</h3><p>Two engines switch over automatically. The backup engine updates itself every day, and a signed fix list keeps it working when sites change — no new app needed.</p></div>
+<div class="card"><div class="ico">⬇</div><h3>Offline, your way</h3><p>Every quality with its real file size, up to 4K and HDR. Audio-only, captions, whole playlists and channels. Kept private inside the app, or saved to your phone.</p></div>
+<div class="card"><div class="ico">🌙</div><h3>Offline Ready</h3><p>Pick channels and their newest videos download overnight on Wi-Fi while charging — waiting for you on the train or the plane.</p></div>
+<div class="card"><div class="ico">⏭</div><h3>Skips the waffle</h3><p>Sponsor reads, intros and "like and subscribe" segments skip themselves, and clickbait titles are swapped for honest ones.</p></div>
+<div class="card"><div class="ico">✦</div><h3>Suggestions that are yours</h3><p>Worked out on your phone from what you watch and the interests you choose. "Not interested", hide channels, hide words, hide Shorts.</p></div>
+<div class="card"><div class="ico">▶</div><h3>A proper player</h3><p>Background play, picture-in-picture, gestures, speed up to 4× with natural pitch, chapters, sleep timer, keep-screen-on and resume where you left off.</p></div>
+</div></div></section>
+
+<section id="screens"><div class="wrap">
+<h2>Designed to look the part</h2>
+<p class="sub">Dark by default with light and pure-black themes, five accent colours and a two-second opening that's worth watching.</p>
+<div class="shots">
+<figure><img src="assets/opening.jpg" alt="Opening screen" loading="lazy"><figcaption>Opening screen</figcaption></figure>
+<figure><img src="assets/home.jpg" alt="Home" loading="lazy"><figcaption>Home</figcaption></figure>
+<figure><img src="assets/watch.jpg" alt="Player" loading="lazy"><figcaption>Player</figcaption></figure>
+<figure><img src="assets/downloads.jpg" alt="Downloads" loading="lazy"><figcaption>Downloads</figcaption></figure>
+<figure><img src="assets/library.jpg" alt="Library" loading="lazy"><figcaption>Library</figcaption></figure>
+<figure><img src="assets/settings.jpg" alt="Settings" loading="lazy"><figcaption>Settings</figcaption></figure>
+</div></div></section>
+
+<section id="privacy"><div class="wrap">
+<h2>Private by design</h2>
+<p class="sub">Vidora has no account, no analytics and no adverts. Subscriptions, playlists, history and suggestions are stored only on your phone, and backups stay on your phone too. The only requests that leave it are the ones needed to fetch videos — plus, if you leave them on, sponsor-skip and honest-title lookups that send only a 4-character fragment of a scrambled code, so those services never learn what you watch.</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2>Installing</h2>
+<div class="steps">
+<div><b>Tick the box and tap Download.</b> The file is Vidora.apk.</div>
+<div><b>Open it from your notifications or Downloads.</b> If asked, allow your browser to install apps.</div>
+<div><b>If Google Play Protect warns you,</b> that's because Vidora isn't on the Play Store, not because anything is wrong. Choose <i>More details › Install anyway</i>.</div>
+<div><b>Updates:</b> Vidora tells you when a new version is out — tap the update icon at the top of Home.</div>
+</div></div></section>
+
+<footer><div class="wrap">Vidora · Developed by Jonathan Jackson · <a href="https://torusapps.com">More apps</a><br>Vidora isn't made by or connected to any video platform. Use it for videos you're allowed to watch and save.</div></footer>
+<script>
+const ok=document.getElementById('ok'),dl=document.getElementById('dl');
+ok.addEventListener('change',()=>dl.setAttribute('aria-disabled',ok.checked?'false':'true'));
+</script>
+</body>
+</html>
