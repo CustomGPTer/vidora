@@ -1,6 +1,4 @@
-Vidora 1.1.0
+Vidora 1.1.1
 
-- Works with Vidora TV: scan the code on the TV, then tap "Link the Vidora app". Any video gets Play on TV and Add to the TV's queue, and the watch page has an On TV button.
-- Copy your subscriptions and playlists to the TV, or bring the TV's over here (Settings › Vidora TV). Everything stays on your home Wi-Fi.
-- Update checks now read the signed torusapps.com app list.
-- About adds the privacy policy and contact email.
+- Shorts: the Subscribe button always stays on one line. It no longer splits into "Subscr / ibe" or squashes into a thin bar when a channel has a long name; long names are shortened with … instead.
+- The Subscribe and Subscribed buttons stay on one line everywhere else in the app too.
