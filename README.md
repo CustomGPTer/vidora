@@ -45,6 +45,8 @@ Watch, follow channels and save videos for offline with no account, no adverts a
 - **Daily self-repair:** The backup engine updates itself every day, and a signed fix list can change how Vidora works without a new app.
 - **Engine status:** A coloured dot shows at a glance whether everything is working.
 
+> **Please read before you download:** Some uses of Vidora can break the law. [What the law says](https://torusapps.com/law/#vidora).
+
 ## Download the Vidora APK
 
 - **Official download:** [torusapps.com/vidora](https://torusapps.com/vidora/), where you confirm you have read the note above before the APK downloads.
