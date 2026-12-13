@@ -12,7 +12,38 @@
 
 Watch, follow channels and save videos for offline with no account, no adverts and no tracking. Two engines and a daily self-repair keep it working when video sites change.
 
-> **Please read before you download:** Some uses of Vidora can break the law. [What the law says](https://torusapps.com/law/#vidora).
+### Watching
+
+- **No adverts, ever:** Videos play directly, so adverts are never loaded.
+- **Background play and picture-in-picture:** Keep listening with the screen off, or keep watching in a small window.
+- **Gestures and speed:** Double-tap to skip, swipe for brightness and volume, 0.25× to 4× with natural pitch.
+- **Chapters, captions, sleep timer:** Plus loop, audio only, resume where you left off and a keep-screen-on choice.
+
+### Skips and honest titles
+
+- **Sponsor skips:** Sponsor reads, intros and like-and-subscribe reminders skip themselves.
+- **Honest titles:** Clickbait titles are swapped for ones written by the community.
+- **Filters:** Hide channels, words, Shorts or live streams anywhere in the app.
+
+### Saving
+
+- **Every quality, real sizes:** Up to 4K and HDR, audio only and captions, with the file size shown first.
+- **Whole playlists and channels:** Download a playlist or a channel in one go.
+- **Offline Ready:** The newest videos from channels you choose download overnight on Wi-Fi while charging.
+- **Private or in your Gallery:** Downloads stay inside Vidora by default, with an optional PIN vault, or go to your phone's folders.
+
+### Your library
+
+- **Subscriptions without an account:** With a bell per channel for new-video alerts.
+- **Playlists and Watch later:** Paste a playlist link to copy it or keep it up to date.
+- **Suggestions worked out on your phone:** From what you watch and the interests you pick. Nothing is sent anywhere.
+- **Backup on your phone:** Save a backup file, plus a weekly copy in Documents/Vidora.
+
+### Keeps working
+
+- **Two engines:** If one stops working, Vidora switches to the other by itself.
+- **Daily self-repair:** The backup engine updates itself every day, and a signed fix list can change how Vidora works without a new app.
+- **Engine status:** A coloured dot shows at a glance whether everything is working.
 
 ## Download the Vidora APK
 
