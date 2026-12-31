@@ -18,6 +18,7 @@ Watch, follow channels and save videos for offline with no account, no adverts a
 - **Background play and picture-in-picture:** Keep listening with the screen off, or keep watching in a small window.
 - **Gestures and speed:** Double-tap to skip, swipe for brightness and volume, 0.25× to 4× with natural pitch.
 - **Chapters, captions, sleep timer:** Plus loop, audio only, resume where you left off and a keep-screen-on choice.
+- **Play on a TV:** Send a video to Vidora TV, or to any DLNA TV on your Wi-Fi at up to 1080p, and control it from the phone. No Google services, so Chromecasts don't work with it.
 
 ### Skips and honest titles
 
